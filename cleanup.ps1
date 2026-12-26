@@ -1,4 +1,4 @@
-# Очистка диска Windows 7–11 (плагин RDS «Очистка»). MODE: scan — только подсчёт, clean — удаление выбранного.
+# Очистка системы Windows 7–11 (плагин RDS «Очистка системы»). MODE: scan — только подсчёт, clean — удаление выбранного.
 $ErrorActionPreference = 'SilentlyContinue'
 $Mode = '%RDS_MODE%'; $What = ('%RDS_P_what%' -split ',') | Where-Object { $_ }; $AgeS = '%RDS_P_age%'; if ($AgeS -notmatch '^\d+$') { $AgeS = '1' }; $Age = [int]$AgeS   # в «Анализе» параметра нет — считаем как для «старше 1 дня»
 if ($Mode -eq 'scan') { $What = @('temp','wu','recycle','dumps','do','thumbs','browsers','logs','dism') }
